@@ -1,91 +1,102 @@
-# Welcome to Your Miaoda Project
+# Aurelie
 
-## Project Info
+### Objects for a considered life
 
-## Project Directory
+Aurelie is an editorial e-commerce storefront concept for thoughtfully made apparel, accessories, and home goods. It combines a curated product catalog with product details, a shopping bag, customer account screens, and a guided checkout experience.
 
-```
-├── README.md # Documentation
-├── components.json # Component library configuration
-├── index.html # Entry file
-├── package.json # Package management
-├── postcss.config.js # PostCSS configuration
-├── public # Static resources directory
-│   ├── favicon.png # Icon
-│   └── images # Image resources
-├── src # Source code directory
-│   ├── App.tsx # Entry file
-│   ├── components # Components directory
-│   ├── context # Context directory
-│   ├── db # Database configuration directory
-│   ├── hooks # Common hooks directory
-│   ├── index.css # Global styles
-│   ├── layout # Layout directory
-│   ├── lib # Utility library directory
-│   ├── main.tsx # Entry file
-│   ├── routes.tsx # Routing configuration
-│   ├── pages # Pages directory
-│   ├── services # Database interaction directory
-│   ├── types # Type definitions directory
-├── tsconfig.app.json # TypeScript frontend configuration file
-├── tsconfig.json # TypeScript configuration file
-├── tsconfig.node.json # TypeScript Node.js configuration file
-└── vite.config.ts # Vite configuration file
-```
+**Live storefront:** [saifeddinedev.github.io/Aurelie-ecommerce](https://saifeddinedev.github.io/Aurelie-ecommerce/)  
+**Repository:** [SaifEddineDev/Aurelie-ecommerce](https://github.com/SaifEddineDev/Aurelie-ecommerce)
 
-## Tech Stack
+## Features
 
-Vite, TypeScript, React, Supabase
+- Editorial storefront and product catalog
+- Product detail pages with options and additional imagery
+- Shopping bag with quantity controls and order summary
+- Sign-in and account interface
+- Shipping form, order confirmation, and order history screens
+- Responsive layouts for desktop and mobile
+- Hash-based routing for static hosting on GitHub Pages
 
-## Development Guidelines
+## Technology
 
-### How to edit code locally?
+- React 19 and TypeScript
+- Vite 6
+- React Router DOM 7
+- Tailwind CSS 4
+- Motion and Lucide React
+- GitHub Pages deployment through `gh-pages`
 
-You can choose [VSCode](https://code.visualstudio.com/Download) or any IDE you prefer. The only requirement is to have Node.js and npm installed.
+## Getting started
 
-### Environment Requirements
+### Requirements
 
-```
-# Node.js ≥ 20
-# npm ≥ 10
-Example:
-# node -v   # v20.18.3
-# npm -v    # 10.8.2
+- Node.js 20 or newer
+- npm 10 or newer
+- Git
+
+### Install and run
+
+```bash
+git clone https://github.com/SaifEddineDev/Aurelie-ecommerce.git
+cd Aurelie-ecommerce
+npm ci
+npm run dev
 ```
 
-### Installing Node.js on Windows
+Vite serves the development site at `http://localhost:3000`.
 
-```
-# Step 1: Visit the Node.js official website: https://nodejs.org/, click download. The website will automatically suggest a suitable version (32-bit or 64-bit) for your system.
-# Step 2: Run the installer: Double-click the downloaded installer to run it.
-# Step 3: Complete the installation: Follow the installation wizard to complete the process.
-# Step 4: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
-```
+### Build and validate
 
-### Installing Node.js on macOS
-
-```
-# Step 1: Using Homebrew (Recommended method): Open Terminal. Type the command `brew install node` and press Enter. If Homebrew is not installed, you need to install it first by running the following command in Terminal:
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-Alternatively, use the official installer: Visit the Node.js official website. Download the macOS .pkg installer. Open the downloaded .pkg file and follow the prompts to complete the installation.
-# Step 2: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
+```bash
+npm run build
+npm run preview
+npm run lint
 ```
 
-### After installation, follow these steps:
+`npm run build` creates the production site in `dist/`. `npm run preview` serves that build locally, and `npm run lint` runs the TypeScript check.
 
+## Storefront routes
+
+The app uses hash-based routing. Routes are therefore available as URLs such as:
+
+| Page | Example URL |
+| --- | --- |
+| Home | `/#/` |
+| Catalog | `/#/catalog` |
+| Product detail | `/#/product/1` |
+| Sign in | `/#/login` |
+| Shopping bag | `/#/cart` |
+| Account | `/#/account` |
+| Order history | `/#/orders` |
+| Checkout | `/#/checkout` |
+
+On GitHub Pages, the repository base path comes before the hash, for example [`/Aurelie-ecommerce/#/catalog`](https://saifeddinedev.github.io/Aurelie-ecommerce/#/catalog).
+
+## Deploy to GitHub Pages
+
+The repository is configured to publish the `gh-pages` branch from its root. With Git and GitHub CLI authentication available, deploy the current build with:
+
+```bash
+npm run deploy
 ```
-# Step 1: Download the code package
-# Step 2: Extract the code package
-# Step 3: Open the code package with your IDE and navigate into the code directory
-# Step 4: In the IDE terminal, run the command to install dependencies: npm i
-# Step 5: In the IDE terminal, run the command to start the development server: npm run dev -- --host 127.0.0.1
-# Step 6: if step 5 failed, try this command to start the development server: npx vite --host 127.0.0.1
+
+The `predeploy` script builds the app before `gh-pages -d dist` publishes it. The Vite base path is configured for `/Aurelie-ecommerce/`.
+
+## Project structure
+
+```text
+public/              Static files and product imagery
+src/
+  context/           Shared account and shopping bag state
+  data/              Demo product catalog
+  layout/            Storefront shell and navigation
+  lib/               Shared utilities
+  pages/             Home, catalog, product, account, and checkout screens
+  routes.tsx         Hash router configuration
+  App.tsx            Application entry component
+vite.config.ts       Vite and development media configuration
 ```
 
-### How to develop backend services?
+## Demo scope
 
-Configure environment variables and install relevant dependencies.If you need to use a database, please use the official version of Supabase.
-
-## Learn More
-
-You can also check the help documentation: Download and Building the app（ [https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en](https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en)）to learn more detailed content.
+This repository is a front-end prototype. Product data is defined in `src/data/products.ts`; account, shopping bag, and order state are held in React context and are not backed by a server or database. The sign-in and registration screens are interface demonstrations, and checkout creates a client-side confirmation without processing a card payment or submitting an order to a commerce service. Product photography currently uses remote Unsplash image URLs and requires an internet connection.
